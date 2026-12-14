@@ -1,0 +1,25 @@
+﻿<!DOCTYPE html><html><head><meta charset="utf-8"><title>Roastery Test Results</title>
+<style>
+body{font-family:"IBM Plex Sans",Segoe UI,sans-serif;background:#F4F4F2;color:#1C1917;margin:40px}
+h1{font-size:22px;margin:0 0 8px}
+.sub{color:#57534E;margin-bottom:24px}
+.card{background:#fff;border:1px solid #E7E5E4;padding:20px;max-width:720px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #E7E5E4}
+th{color:#57534E;font-weight:500}
+.ok{color:#2A5F4F;font-weight:600}
+.badge{display:inline-block;background:#E8F1EE;color:#2A5F4F;padding:4px 10px;border-radius:4px;font-size:13px;font-weight:600}
+</style></head><body>
+<h1>Roastery test run</h1>
+<p class="sub">2026-12-13 · local · PostgreSQL 19 + .NET 10 + Vitest</p>
+<div class="card">
+<p class="badge">ALL PASSED</p>
+<table>
+<tr><th>Suite</th><th>Result</th><th>Detail</th></tr>
+<tr><td>Backend xUnit</td><td class="ok">Passed</td><td>11 tests</td></tr>
+<tr><td>Frontend Vitest</td><td class="ok">Passed</td><td>3 tests (2 files)</td></tr>
+<tr><td>DB migrations</td><td class="ok">Applied</td><td>001–005 on local PostgreSQL</td></tr>
+<tr><td>API smoke</td><td class="ok">OK</td><td>login + seed products</td></tr>
+</table>
+</div>
+</body></html>

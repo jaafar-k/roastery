@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <!-- Bump when cutting a client release (also pass -Version to publish-release.ps1). -->
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <InformationalVersion>$(Version)</InformationalVersion>
+    <Product>Roastery</Product>
+    <Company>Roastery</Company>
+  </PropertyGroup>
+</Project>
