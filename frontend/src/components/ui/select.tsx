@@ -208,6 +208,8 @@ export function Select({
           tabIndex={-1}
           aria-activedescendant={`${listId}-opt-${selectedIndex}`}
           onKeyDown={onListKeyDown}
+          // Keep parent overlays from treating a menu press as an outside click.
+          onMouseDown={(e) => e.stopPropagation()}
           style={menuStyle}
           className={cn(
             'ui-select-menu ui-pop overflow-y-auto overscroll-contain rounded-[var(--radius-lg)] border border-[var(--color-line-strong)] bg-[var(--color-surface)] p-1 shadow-[var(--shadow-lift)]',
