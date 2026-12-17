@@ -15,7 +15,7 @@ import { usePresence } from '@/hooks/use-presence'
 import { ActionLayoutProvider } from '@/components/ui/action-layout'
 import { Pagination, type PaginationControls } from '@/components/ui/pagination'
 import { Select } from '@/components/ui/select'
-import { cn } from '@/lib/utils'
+import { cn, isInsideSelectMenu } from '@/lib/utils'
 import type { SortDir } from '@/hooks/use-list-controls'
 
 /** Show filters inline on md+ when at or below this count; otherwise popover. */
@@ -98,7 +98,8 @@ export function ListPageHeader({
   useEffect(() => {
     if (!filtersOpen) return
     function onPointerDown(e: MouseEvent) {
-      if (!filterRef.current?.contains(e.target as Node)) setFiltersOpen(false)
+      if (filterRef.current?.contains(e.target as Node) || isInsideSelectMenu(e.target)) return
+      setFiltersOpen(false)
     }
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') setFiltersOpen(false)

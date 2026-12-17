@@ -16,7 +16,7 @@ import { isRtlLocale, normalizeLocale } from '@/i18n/locale'
 import { useActionLayout } from './action-layout'
 import { Button, buttonVariants } from './button'
 import { Drawer } from './drawer'
-import { cn } from '@/lib/utils'
+import { cn, isInsideSelectMenu } from '@/lib/utils'
 
 type Props = {
   label?: string
@@ -116,6 +116,7 @@ export function QuickAddPopover({
     function onPointerDown(e: MouseEvent) {
       const target = e.target as Node
       if (rootRef.current?.contains(target) || panelRef.current?.contains(target)) return
+      if (isInsideSelectMenu(target)) return
       setOpen(false)
     }
     function onKeyDown(e: KeyboardEvent) {
